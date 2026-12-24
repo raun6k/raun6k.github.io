@@ -21,7 +21,7 @@
       <a class="site-name" href="#top">Raunak Bhagate</a>
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#announcements">Updates</a>
+        <a href="#announcements" hidden>Updates</a>
         <a href="#work">Work</a>
         <a href="#blog">Blog</a>
         <button class="motion-toggle" type="button" title="Pause motion" hidden>
@@ -32,14 +32,13 @@
     </div>
   </header>
 
-  <main id="content" class="site-main">
+  <main id="content" class="site-main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-name">
       <div class="hero-copy">
         <h1 id="hero-name"><span>Raunak</span> <span>Bhagate</span></h1>
         <p class="hero-intro">AI researcher exploring intelligence in the physical world.</p>
 
         <ul class="profile-links" aria-label="Profile and contact links">
-          <!-- Add each actual profile URL as an href and remove aria-disabled when ready. -->
           <li>
             <a class="profile-link" data-platform="linkedin" href="https://www.linkedin.com/in/raunak-bhagate" aria-label="LinkedIn profile" title="LinkedIn">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -63,23 +62,7 @@
             </a>
           </li>
           <li>
-            <a class="profile-link" data-platform="x" aria-label="X profile, link pending" aria-disabled="true" title="X — profile URL pending">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.383z"/>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="profile-link" data-platform="orcid" aria-label="ORCID profile, link pending" aria-disabled="true" title="ORCID — profile URL pending">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="11" fill="currentColor"/>
-                <circle cx="7.4" cy="7.8" r="1.1" fill="#000"/>
-                <path d="M7.4 10.6v6.8m4-6.8h2.65c2.2 0 3.7 1.35 3.7 3.4s-1.5 3.4-3.7 3.4H11.4z" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a class="profile-link" data-platform="email" aria-label="Email address pending" aria-disabled="true" title="Email — address pending">
+            <a class="profile-link" data-platform="email" href="mailto:raun6kbhagate@gmail.com" aria-label="Email Raunak Bhagate" title="Email">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/>
                 <path d="m3.5 6 8.5 7 8.5-7"/>
@@ -99,7 +82,6 @@
       <section class="content-section about-section" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <div class="section-body">
-          <p>I’m an applied AI researcher and a final-year computer science undergraduate at SRM Institute of Science and Technology. My recent work spans multi-agent systems, LLM evaluation, and GPU inference.</p>
           <p>I’m interested in understanding what it takes for machines to perceive their surroundings, learn through interaction, and act autonomously in the physical world.</p>
         </div>
 
@@ -113,7 +95,8 @@
         </div>
       </section>
 
-      <section class="content-section announcements-section" id="announcements" aria-labelledby="announcements-title">
+      <!-- Remove hidden from this section and the Updates nav link to restore the timeline. -->
+      <section class="content-section announcements-section" id="announcements" aria-labelledby="announcements-title" hidden>
         <h2 id="announcements-title">Announcements</h2>
 
         <ol class="announcement-timeline" id="announcement-timeline">
@@ -168,15 +151,6 @@
                 </ul>
               </article>
             </li>
-            <li>
-              <article class="work-entry">
-                <div class="entry-heading">
-                  <h4 class="entry-title">Evaluating AI-generated findings</h4>
-                </div>
-                <p class="entry-context">Research internship · Rivedix · 2026</p>
-                <p class="entry-description">I designed a DeepEval framework to score findings and recommendations from an AI-assisted cybersecurity assessment platform. I worked with engineers to identify recurring failures and gaps in evaluation.</p>
-              </article>
-            </li>
           </ul>
         </section>
 
@@ -196,24 +170,12 @@
             <li>
               <article class="work-entry">
                 <div class="entry-heading">
-                  <h4 class="entry-title">Sibyl</h4>
+                  <h4 class="entry-title">Apollo</h4>
                 </div>
-                <p class="entry-context">Multi-agent vulnerability assessment</p>
-                <p class="entry-description">Six agents reconcile package identities and advisories across seven security feeds. The system cites sources, escalates uncertain cases to people, and remembers approved decisions.</p>
-                <ul class="entry-links" aria-label="Sibyl links">
-                  <li><a href="https://github.com/raun6k/Sibyl">Source code</a></li>
-                </ul>
-              </article>
-            </li>
-            <li>
-              <article class="work-entry">
-                <div class="entry-heading">
-                  <h4 class="entry-title">Atlas</h4>
-                </div>
-                <p class="entry-context">Agentic commerce and evaluation</p>
-                <p class="entry-description">A Go and TypeScript commerce workflow that keeps budgets, merchant prices, and checkout authorization outside the model. AtlasLab compares paired shopping journeys to evaluate cart recommendations.</p>
-                <ul class="entry-links" aria-label="Atlas links">
-                  <li><a href="https://github.com/raun6k/Atlas">Source code</a></li>
+                <p class="entry-context">Safety model · Policy classification</p>
+                <p class="entry-description">A fine-tune of OpenAI’s gpt-oss-safeguard-20b that checks content against custom policies. At low reasoning effort, it reached 97.3% accuracy on 1,112 examples from policy domains it hadn’t seen in training.</p>
+                <ul class="entry-links" aria-label="Apollo links">
+                  <li><a href="https://huggingface.co/raun4k/gpt-oss-safeguard-20b-apollo">Model on Hugging Face</a></li>
                 </ul>
               </article>
             </li>
@@ -227,15 +189,6 @@
                 <ul class="entry-links" aria-label="Pylon links">
                   <li><a href="https://github.com/raun6k/Pylon">Source code</a></li>
                 </ul>
-              </article>
-            </li>
-            <li>
-              <article class="work-entry">
-                <div class="entry-heading">
-                  <h4 class="entry-title">Hermion</h4>
-                </div>
-                <p class="entry-context">Top 12 finalist · Paytm AI Hackathon 2026</p>
-                <p class="entry-description">I built a voice-based negotiation agent that combines natural conversation with deterministic pricing and merchant approval.</p>
               </article>
             </li>
             <li>
@@ -271,6 +224,23 @@
   </footer>
   <script src="./circuit-board.js"></script>
   <script>
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const fragment = link.hash;
+      if (!fragment || !document.getElementById(fragment.slice(1))) return;
+
+      // Let the browser scroll, focus the target, and record the navigation first.
+      setTimeout(() => {
+        if (window.location.hash !== fragment) return;
+        const url = new URL(window.location.href);
+        url.hash = '';
+        history.replaceState(history.state, '', url);
+      }, 0);
+    });
+
     const board = CircuitBoard.mountCircuitBoard(document.querySelector('#board'), { fillViewport: true });
     const toggle = document.querySelector('.motion-toggle');
     const toggleLabel = toggle.querySelector('.motion-label');
